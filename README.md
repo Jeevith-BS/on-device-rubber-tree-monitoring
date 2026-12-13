@@ -4,7 +4,6 @@
 
 An end-to-end IoT monitoring system for rubber plantations that combines an **ESP32 hardware node** (RFID tree identification, HX711 latex load cell, GPIO 34 soil moisture sensor, and SSD1306 OLED) with a **Node.js/Express backend** and a **responsive React web dashboard**.
 
----
 
 ## 1. Project Introduction
 Monitoring latex yield and soil moisture tree by tree helps plantation operators track individual tree productivity, detect dry soil conditions early, and streamline field data collection. In this system, an ESP32 reads a tree's RFID tag, guides the operator through weighing collected latex and sampling soil moisture, displays live feedback on an onboard OLED screen, and streams real sensor telemetry over Wi-Fi to a dedicated web dashboard.
@@ -96,20 +95,21 @@ Full endpoint payloads and examples are documented in [docs/api-documentation.md
 ### B. Configure & Start the Backend
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env      # On Windows PowerShell: Copy-Item .env.example .env
 # Edit .env and set ESP32_BASE_URL=http://<YOUR_ESP32_IP>
 npm install
 npm start
 ```
-The backend runs on `http://localhost:5000`.
+The backend runs on `http://localhost:5000` (and also serves the built dashboard if `frontend/dist` exists).
 
-### C. Start the React Frontend
+### C. Build or Start the React Frontend
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run build   # Builds static bundle served at http://localhost:5000
+npm run dev     # Or start Vite dev server at http://localhost:5173
 ```
-Open `http://localhost:5173` in your browser. You can also update the ESP32 IP directly from the **ESP32 Setup** button in the dashboard top bar.
+Open `http://localhost:5000` (production build) or `http://localhost:5173` (dev server) in your browser. You can also update the ESP32 IP directly from the **ESP32 Setup** button in the dashboard top bar.
 
 ## 10. Screenshots
 *(Add screenshots of your running dashboard and hardware setup here before final submission.)*
@@ -123,3 +123,4 @@ Open `http://localhost:5173` in your browser. You can also update the ESP32 IP d
 - Sync real wall-clock timestamps via NTP on the ESP32 instead of uptime seconds (`millis() / 1000`).
 - Support dynamic RFID tag registration from the web dashboard.
 - Export tree-wise harvest and soil reports as CSV/PDF.
+
