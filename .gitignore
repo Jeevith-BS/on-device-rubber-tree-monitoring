@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Environment & Secrets (never commit credentials)
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+arduino/secrets.h
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
